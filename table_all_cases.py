@@ -3,6 +3,7 @@ import glob, os
 from evaluate2 import table, rd
 from vs_dense import errors
 from bands_equivalent import split
+from monolayers import differences
 o = []
 for mesh, t in (('gamma_centred', 'Γ-centred 4x4x4 mesh'), ('default_mesh', 'shifted 4x4x4 mesh')):
     o += [f'### G₀W₀@PBE, equivalent k points (x,x,x) and (x,0,0), {t}', '',
@@ -26,4 +27,9 @@ for d in sorted(glob.glob('runs/HSE06/*')):
     for b in ('master', 'fixed'):
         f = f'{d}/{b}/bands.bs'; v.append('%.1f' % split(f)[0][0] if os.path.exists(f) else 'not computed')
     o.append(f'| {os.path.basename(d)} | {v[0]} | {v[1]} |')
+o += ['', '### G₀W₀@PBE of monolayers (periodic in x and y), equivalent lines of the band path, 6x6 mesh', '', 'Largest difference in meV, occupied and lowest empty band. Levels that CP2K marks as unreliable are left out of the G₀W₀ columns.', '',
+      '| monolayer | exchange, current CP2K master | exchange, pull request | G₀W₀, current CP2K master | G₀W₀, pull request | PBE | levels marked (pull request) |', '|---|---:|---:|---:|---:|---:|---:|']
+for c in ('MoS2', 'WSe2'):
+    (a, _, _), (b, marked, n) = (differences(f'runs/two_dimensional/{c}/{v}/bandstructure_SCF_and_G0W0') for v in ('master', 'fixed'))
+    o.append(f'| {c} | {a["exchange"]:.0f} | {b["exchange"]:.0f} | {a["G0W0"]:.0f} | {b["G0W0"]:.0f} | {b["PBE"]:.0f} | {marked} of {n} |')
 open('tables.md', 'w').write('\n'.join(o)+'\n')

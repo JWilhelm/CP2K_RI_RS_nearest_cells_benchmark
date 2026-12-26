@@ -105,13 +105,22 @@ Largest difference in meV, occupied and two lowest empty bands, Γ-centred meshe
 
 | material | current CP2K master | pull request |
 |---|---:|---:|
-| AlN | 2.3 | not computed |
-| C | not computed | not computed |
+| AlN | 2.3 | 0.1 |
+| C | 16.2 | 0.7 |
 | GaAs | 9.8 | 0.4 |
 | Kr | 0.9 | 0.1 |
-| MgO | not computed | not computed |
+| MgO | 18.2 | 18.2 |
 | MoS2 | not computed | not computed |
 | NaCl | 10.0 | 10.0 |
 | Si | 9.9 | 0.1 |
 | WSe2 | not computed | not computed |
-| ZnO | not computed | not computed |
+| ZnO | 6.9 | 0.3 |
+
+### G₀W₀@PBE of monolayers (periodic in x and y), equivalent lines of the band path, 6x6 mesh
+
+Largest difference in meV, occupied and lowest empty band. Levels that CP2K marks as unreliable are left out of the G₀W₀ columns.
+
+| monolayer | exchange, current CP2K master | exchange, pull request | G₀W₀, current CP2K master | G₀W₀, pull request | PBE | levels marked (pull request) |
+|---|---:|---:|---:|---:|---:|---:|
+| MoS2 | 43 | 7 | 16 | 16 | 0 | 197 of 336 |
+| WSe2 | 54 | 8 | 29 | 26 | 0 | 198 of 336 |
