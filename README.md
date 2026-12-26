@@ -23,6 +23,17 @@ A half-shifted mesh of a primitive fcc cell lacks some symmetries of the crystal
 - NaCl and MgO with HSE06: 10 and 18 meV remain at the L point. L is a point of the k mesh, so they do not come from the choice of the cell. The PBE bands of the G₀W₀@PBE runs of these crystals are equal there. The cause is not known.
 - MoS₂ and WSe₂ with G₀W₀@PBE: the differences of the exchange become much smaller, those of the G₀W₀ energies hardly change (16 and 26 meV remain). The cause is not known; more than half of the levels are marked as unreliable.
 
+## Splitting of degenerate valence bands (all-electron)
+
+All-electron G₀W₀@PBE (GAPW, X2C) of BeTe and MgS on a Γ-centred 4x4x4 mesh, computed with a development version of CP2K without and with the change of the pull request. The table gives the largest splitting of levels that are degenerate in PBE, in the highest three occupied bands, over all k points.
+
+| crystal | before (meV) | with the pull request (meV) |
+|---|---:|---:|
+| BeTe | 205 | 5 |
+| MgS | 47 | 4 |
+
+Inputs and bands: `runs/all_electron` (the all-electron basis sets are not published yet and not included); script: `splitting_of_degenerate_levels.py`.
+
 ## Run time and memory
 
 Current CP2K master → pull request. Σ_c is the time of all steps of the correlation self-energy, the memory is the peak of one MPI process.
