@@ -1,0 +1,22 @@
+\documentclass[reprint,superscriptaddress,amsmath,amssymb,aps,prb,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\br}{\mathbf{r}}\newcommand{\bk}{\mathbf{k}}\newcommand{\bR}{\mathbf{R}}\newcommand{\bL}{\mathbf{L}}\newcommand{\bs}{\mathbf{s}}\newcommand{\ii}{\mathrm{i}}
+\raggedbottom
+\pagestyle{empty}\begin{document}\noindent
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\clip (-5.6,-3.4) rectangle (7.4,3.4);
+\foreach \i in {-9,...,9}{\foreach \j in {-5,...,5}{\fill[black!45] ({\i+0.5*\j},{0.866*\j}) circle (1.6pt);}}
+\end{scope}
+\draw[orange!85!red,thick] (-3.95,-2.165)--(1.05,-2.165)--(3.55,2.165)--(-1.45,2.165)--cycle;
+\draw[blue!60!cyan!80!black,thick] (-0.2,2.887)--(2.3,1.443)--(2.3,-1.443)--(-0.2,-2.887)--(-2.7,-1.443)--(-2.7,1.443)--cycle;
+\draw[->,thick] (0,0)--(1,0);\draw[->,thick] (0,0)--(0.5,0.866);
+\fill[black] (-0.2,0) circle (3.2pt) node[below,font=\footnotesize,fill=white,inner sep=1pt,yshift=-3pt] {$\br-\br'$};
+\fill[orange!85!red] (3,1.732) circle (4pt);\node[orange!85!red,font=\footnotesize,anchor=west,fill=white,inner sep=1pt] at (3.75,1.732) {$\bR$, 3.6};
+\fill[blue!60!cyan!80!black] (-2,1.732) circle (4pt);\node[blue!60!cyan!80!black,font=\footnotesize,anchor=east,fill=white,inner sep=1pt] at (-2.3,1.95) {$\bR+\bL$, 2.5};
+\end{tikzpicture}
+\end{document}

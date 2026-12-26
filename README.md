@@ -5,6 +5,8 @@ The tables of all test cases are in [tables.md](tables.md).
 
 ![Figure of the pull request](figure_pr.png)
 
+Explanation with derivation and results: [choice_of_cells.pdf](choice_of_cells.pdf) (2 pages). Its figure of the two choices of the cell: [figure_cells.png](figure_cells.png).
+
 ## What is tested
 
 The self-energy at a k point between the points of the k mesh is Σ(k) = Σ_R exp(ik·R) Σ(R). A k mesh gives Σ(R) only up to the lattice vectors of its supercell. The pull request uses, for every pair of grid points, the cell R in which the two points are closest to each other.
