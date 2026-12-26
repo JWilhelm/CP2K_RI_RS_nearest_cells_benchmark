@@ -23,6 +23,22 @@ A half-shifted mesh of a primitive fcc cell lacks some symmetries of the crystal
 - NaCl and MgO with HSE06: 10 and 18 meV remain at the L point. L is a point of the k mesh, so they do not come from the choice of the cell. The PBE bands of the G₀W₀@PBE runs of these crystals are equal there. The cause is not known.
 - MoS₂ and WSe₂ with G₀W₀@PBE: the differences of the exchange become much smaller, those of the G₀W₀ energies hardly change (16 and 26 meV remain). The cause is not known; more than half of the levels are marked as unreliable.
 
+## Run time and memory
+
+Current CP2K master → pull request. Σ_c is the time of all steps of the correlation self-energy, the memory is the peak of one MPI process.
+
+| crystal and mesh | cores (MPI ranks x threads) | run (s) | Σ_c (s) | memory (MiB) |
+|---|---|---:|---:|---:|
+| Si, 4x4x4, shifted | 1 (1 x 1) | 306 → 310 | 9.2 → 12.6 | 1039 → 1040 |
+| Si, 4x4x4, shifted | 8 (1 x 8) | 66 → 69 | 2.6 → 3.4 | 1162 → 1190 |
+| Si, 4x4x4, shifted | 8 (8 x 1) | 49 → 49 | 1.5 → 2.0 | 586 → 583 |
+| Si, 4x4x4, Γ-centred | 1 (1 x 1) | 295 → 296 | 12.7 → 12.6 | 1040 → 1040 |
+| Si, 4x4x4, Γ-centred | 8 (1 x 8) | 57 → 59 | 3.2 → 3.6 | 1170 → 1168 |
+| Si, 4x4x4, Γ-centred | 8 (8 x 1) | 47 → 47 | 2.0 → 1.9 | 610 → 610 |
+| GaAs, 6x6x6, Γ-centred | 192 (one node) | 1044 → 1058 | 7.7 → 7.5 | 2945 → 2995 |
+| GaAs, 6x6x6, shifted | 192 (one node) | 1066 → 1038 | 7.7 → 7.7 | 2883 → 2877 |
+| GaAs, 6x6x6, shifted | 768 (four nodes, 192 x 4) | 474 → 440 | 1.8 → 1.9 | 3046 → 3001 |
+
 ## Files
 
 - `runs/fcc_crystals/<crystal>/<mesh>/{master,fixed}`, `runs/dense_mesh/<crystal>`, `runs/two_dimensional`, `runs/HSE06`, `runs/run_time`: input, output (`out.gz`) and bands of every run; `master` = CP2K master of 25 December 2026, `fixed` = with the pull request.
